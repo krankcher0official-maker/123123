@@ -1,0 +1,7 @@
+# Reference video 18242.mp4 — visual review
+Inspected five sampled frames from the 15.35-second clip (roughly every three seconds). These are visible observations, not proof of implementation or exact timing.
+- Blue aura: irregular tall flame silhouette, cyan interior, deep-blue outer shapes, dark readable avatar, luminous ground cracks. Build separate core, body, edge, sparks and ground layers; avoid a uniform neon cylinder.
+- Purple seal and chains: thin concentric runic rings, polygonal geometry, a dark vertical target, interlocking purple chain links arranged in rising coils. Use independent ground seal and helix modules; animate a traveling bright accent along links. Keep restraint gameplay separate.
+- Crystals: cyan, magenta and gold variants with angular faceted silhouettes, luminous internal vein patterns and bright outlines. Use an authored low-poly crystal mesh and licensed vein textures; preserve color hierarchy and sharp facets.
+- Energy sphere/arc/dome: cyan-white fragmented surface pattern, crisp perimeter, three distinct silhouettes. Use authored masks on appropriate sphere/dome/arc meshes; do not claim shader or refraction technique from appearance alone.
+Acceptance: compare silhouette, palette, layer separation and gameplay camera readability before increasing particle count. Sampled frames cannot establish exact animation curves or implementation. No source assets copied from the video.

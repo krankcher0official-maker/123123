@@ -1,0 +1,8 @@
+# Alpha 4: transactional effect lifecycle (2026-12-16)
+Reserve before allocation, roll back on rejection, register one scheduler job, release on every terminal path. PooledBeam now combines all three services; EnergyProjectile uses budget and scheduler, but not pooling. Trail cost is a separate optional field (32 active trails), not a particle estimate. Existing callers remain compatible. Inactive pool memory is not counted.
+
+Arrival is visual only. A deferred callback checks cancellation at execution, including cancellation after the final scheduler tick. It cannot undo a callback already started; callbacks must not yield or perform gameplay. Scheduler update/cleanup must not yield. Moving from PreRender to Heartbeat can change visual smoothness; compare at 30/60 FPS. A long frame can shorten the visible tail; verify in Studio.
+
+Sources consulted: https://create.roblox.com/docs/reference/engine/libraries/task ; https://create.roblox.com/docs/reference/engine/classes/RunService ; https://create.roblox.com/docs/scripting/events/deferred ; https://create.roblox.com/docs/performance-optimization/improve .
+
+Studio acceptance (not executed): run in isolated client scene; cancel before arrival, cancel twice, cancel after arrival queued but before callback, natural finish, fill 64 scheduler slots and confirm rejection rolls back budget, saturate 32 trails, run 100 sequential beams and check budget returns to baseline, destroy beam pool with active jobs, compare high/low trail silhouette. Verify no server damage and no residual instances. Test deferred and immediate signal behavior. Do not edit production place until authorized.

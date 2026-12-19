@@ -1,0 +1,9 @@
+# Shared Roblox Anime VFX learning workflow
+
+- Canonical location: `.agents/skills/roblox-anime-vfx/`. Start from the latest main, not an old ZIP. Read VERSION, SKILL.md, CHANGELOG.md and relevant references. If another agent advances main, retrieve it and rebase/reconcile; do not overwrite or force-push.
+- Each study pass: choose a missing or improvable technique, record actual source access, source URL/date and API corrections. Only claim full video review when its content was acquired. Never repeatedly claim unavailable links were newly studied.
+- Consolidate new findings directly in existing references or a relevant new reference linked from SKILL.md. Add reusable Luau example only when appropriate; preserve all prior files unless a replacement is necessary and documented. Distinguish doc review, static verification, proposed parameters and Studio runtime validation.
+- Keep gameplay server-authoritative; render cosmetic effects locally, maintain cancellation, cleanup, budgets, and accessibility. No automatic changes to game repositories, Studio publishing, plugin installations or purchases.
+- Before publishing: check for credentials, personal information, private game code, unlicensed third-party content, dangling links and incorrect API claims. Run available checks; record actual results. Update VERSION and CHANGELOG if meaningful changes exist. Use next patch version for minor updates, minor version for major additions; never downgrade.
+- Publish a single non-force commit to main, verify new commit and representative files. If GitHub access fails, report the exact blocker and preserve a patch; never claim it was published.
+- Report Russian summary, new version, GitHub commit link, source evidence and validation limitations. Codex uses current main as canonical input; don't claim an active Codex session has read or installed the update unless receipt is verified.

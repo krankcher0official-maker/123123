@@ -1,0 +1,11 @@
+# Lease-based object pooling — alpha3 (2026-12-15)
+
+Official sources reviewed: [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance), [performance](https://create.roblox.com/docs/performance-optimization/improve), [Trail](https://create.roblox.com/docs/reference/engine/classes/Trail), [effects](https://create.roblox.com/docs/effects).
+
+Use a separate bounded pool per rig/template, not a global bucket mixing classes. A detached root remains alive while referenced; Destroy permanently disposes it. Clone a trusted MeshPart template when needed; keep its asset IDs stable for instancing. Bundle attachments and beams inside one root so references cannot outlive a lease. Clone may preserve external references: inspect templates and reject external links and scripts.
+
+Acquire returns a lease with object, valid and release. A generation token prevents stale release from reclaiming a newer lease. It does NOT prevent stale direct writes: check valid before asynchronous work; cancel tweens and disconnect signals before release. Never use Debris:AddItem on pooled objects. Factory/reset must be non-yielding, non-reentrant and owned by the pool. Do not externally destroy or reparent descendants. Reset every mutable property, clear Trail and ParticleEmitter history where used, disable emitters, remove transient connections and restore internal references. Example resets only its explicitly mutated fields. For a MeshPart use a dedicated factory cloning a vetted template and reset size, CFrame, color, transparency and any other mutated fields.
+
+Example PooledBeam is standalone, cap 12 rigs (12 parts, 24 attachments, 12 beams). It is not yet integrated with global budget or scheduler. For migration reserve active budget first, acquire, register scheduler, and on every exit stop writers, release lease then release budget. Idle pool memory is a separate budget. Keep telegraphs when cosmetics are denied.
+
+Studio test: invoke the spec function on client in isolated place; repeat 1000 acquire/release cycles, verify identity reuse, no ghost trails, no stale writes, no leaked instances, compare p95 frame time and memory with non-pooled baseline on mobile. No runtime tests performed here.

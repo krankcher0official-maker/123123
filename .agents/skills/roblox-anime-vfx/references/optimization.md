@@ -1,0 +1,2 @@
+# Optimization
+Pool repeated effects where profiling justifies it. Bound particle counts and transparent overdraw; reduce distant effects and mobile quality. Disconnect signals and cancel tweens on destruction. Disable emission before allowing existing particles to expire. Keep cosmetic objects noncollidable, nonqueryable when appropriate and non-touchable. Test multiple simultaneous effects; measure frame time and memory rather than claiming a fixed FPS. Avoid changing global Lighting without explicit approval.

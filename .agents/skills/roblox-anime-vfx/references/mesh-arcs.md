@@ -1,0 +1,10 @@
+# Procedural arc meshes (v1.2)
+Sources: https://create.roblox.com/docs/reference/engine/classes/EditableMesh ; https://create.roblox.com/docs/reference/engine/classes/AssetService ; https://create.roblox.com/docs/parts/meshes
+
+Use a tapered annular ribbon for a slash, a complete annulus for a shockwave. Two vertices per sample, two triangles per segment. 16 segments = 32 triangles; 40 = 80. These are starting art budgets, not Roblox limits. The sample is planar, not a volumetric flame; use crossed ribbons or authored curved meshes for depth. It has no UVs and is intentionally untextured. For final art assign UVs (u = arc progress, v = across width), use original alpha textures and layer a narrower bright core with a broader colored body. Keep silhouette readable without bloom.
+
+Prefer pre-authored imported MeshParts for production and repeated effects. EditableMesh is optional, can fail due to permissions or device memory, and should not be allocated every frame. Published games require Mesh/Image API permission. The example uses a bounded number of short-lived meshes and optional caller-supplied fallback. Do not silently enable experience settings. Never use visual geometry as hitboxes. For a sustained aura, cache geometry and animate transforms; avoid repeated collision rebuilds. Profile transparency overdraw and CPU allocation on real devices.
+
+Example from a LocalScript: require(path.ArcMesh).play(workspace, CFrame.new(0,5,0), 8, Color3.fromRGB(0,180,255), true, false, nil). Use a dedicated client VFX folder in production. Fallback must be an approved centered, approximately two-stud-wide arc/ring template in XZ plane matching the selected shape. The sample scales relative to mesh bounds, so radius is a nominal scale for non-normalized templates.
+
+Acceptance: test both shapes from top and oblique views; test missing permission and fallback, 20 simultaneous requests (max eight active), cleanup after 0.7s, parent removal, mobile frame timing. Verify no damage or collision. Test in Studio before integration. No runtime tests performed for this release.

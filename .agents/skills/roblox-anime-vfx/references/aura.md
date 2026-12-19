@@ -1,0 +1,2 @@
+# Aura
+Reference: tall asymmetric blue flame surrounding a blocky avatar, cyan-white interior, saturated blue edges, ground cracks and small debris. Use overlapping authored flame textures or curved meshes with independently animated offsets, scale and opacity. Keep the avatar readable. Add a ground-aligned ring or crack texture, brief burst and sparse lightning. Suggested prototype timing: 0.25s charge, 0.12s burst, configurable sustain, 0.35s fade. These are starting values, not measured reference timings.
