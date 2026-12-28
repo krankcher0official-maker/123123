@@ -77,3 +77,6 @@ For new anime combat effects, read references/pro-mesh-and-flipbook-pipeline.md,
 
 ## v2.3.1-unified — continuous cross-chat curriculum
 For current Roblox architecture, rig upgrades, UI particles, streaming, data persistence, sound, destruction and layered energy ribbons, read references/unified-roblox-study.md. It supplements (not replaces) the specialist references, and explicitly distinguishes documentation from runtime evidence. Before implementing, select only relevant sections, consult current API for changing features, and keep gameplay independent of visual effects.
+
+## v2.3.2 — synchronized cosmetic timelines
+Read the network-synchronized cosmetic timelines section in references/unified-roblox-study.md for late packets, persistent effects and rollback clock separation. Runtime validation pending.

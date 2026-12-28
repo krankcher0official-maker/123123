@@ -65,3 +65,6 @@ Added bounded lease pool, standalone beam rig and lifecycle spec. No Studio runt
 - Recovered complete 59-file v2.2 Professional Pipeline and consolidated accessible study reports into unified-roblox-study.md; preserved earlier references, examples and assets.
 - Rechecked AnimationConstraint migration, UI particles feature status and OneShot behavior. Recorded the separate v2.3 energy ribbon report as design guidance; original v2.3 archive/module/textures were not recovered. No claim of exact v2.3 restoration.
 - Centralized versioning and instructions for study agents at repository root; no game code changes; Studio runtime and compilation tests pending.
+
+## v2.3.2-unified — 2026-12-28
+- Added absolute server-time cosmetic timeline, late join/expiry, easing and rollback clock separation guidance. Official API and community discussion reviewed; no Studio execution or full video review. Existing examples unchanged.
