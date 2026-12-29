@@ -80,3 +80,6 @@ For current Roblox architecture, rig upgrades, UI particles, streaming, data per
 
 ## v2.3.2 — synchronized cosmetic timelines
 Read the network-synchronized cosmetic timelines section in references/unified-roblox-study.md for late packets, persistent effects and rollback clock separation. Runtime validation pending.
+
+## v2.3.3 — swept debris contact
+Read references/impact-bursts.md for spherecast contact reconstruction, bounded bounce integration and initial-overlap limitations. Use examples/DebrisContact.luau as an isolated cosmetic math/query helper; the existing ImpactBurst remains collision-free until integration tests pass.

@@ -68,3 +68,6 @@ Added bounded lease pool, standalone beam rig and lifecycle spec. No Studio runt
 
 ## v2.3.2-unified — 2026-12-28
 - Added absolute server-time cosmetic timeline, late join/expiry, easing and rollback clock separation guidance. Official API and community discussion reviewed; no Studio execution or full video review. Existing examples unchanged.
+
+## v2.3.3-unified — 2026-12-28
+- Corrected stale ImpactBurst scheduler/pool guidance; added swept debris contact helper and bounded integration guidance. Official WorldRoot API reviewed; Luau compilation and Studio validation pending. Existing effect API and assets unchanged.
