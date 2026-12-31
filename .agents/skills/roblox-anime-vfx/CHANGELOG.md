@@ -71,3 +71,6 @@ Added bounded lease pool, standalone beam rig and lifecycle spec. No Studio runt
 
 ## v2.3.3-unified — 2026-12-28
 - Corrected stale ImpactBurst scheduler/pool guidance; added swept debris contact helper and bounded integration guidance. Official WorldRoot API reviewed; Luau compilation and Studio validation pending. Existing effect API and assets unchanged.
+
+## v2.3.4-unified — 2026-12-30
+- Integrated opt-in swept debris contacts with fixed substeps, shared per-Heartbeat query allowance and bounded bounce count. Legacy calls unchanged. Added scheduler query admission; documented initial overlap and low-FPS degradation. RunService documentation reviewed; static review only, no Luau compilation or Studio execution.

@@ -8,6 +8,13 @@ type Entry = {job: Job, age: number, last: number, alive: boolean}
 local active: {Entry} = {}
 local connection: RBXScriptConnection? = nil
 local stepping = false
+local queriesLeft = 0
+-- Shared cosmetic query cap per scheduler Heartbeat; not a measured device budget.
+function M.TryQuery(): boolean
+    if not stepping or queriesLeft <= 0 then return false end
+    queriesLeft -= 1
+    return true
+end
 local function idle()
     if #active == 0 and connection then connection:Disconnect(); connection = nil end
 end
@@ -23,6 +30,7 @@ end
 local function step(dt: number)
     if stepping then return end
     stepping = true
+    queriesLeft = 48
     debug.profilebegin("VFXScheduler")
     -- Snapshot permits callbacks to cancel other jobs or enqueue new ones.
     for _, e in table.clone(active) do

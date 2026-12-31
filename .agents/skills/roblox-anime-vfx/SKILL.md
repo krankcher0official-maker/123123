@@ -83,3 +83,6 @@ Read the network-synchronized cosmetic timelines section in references/unified-r
 
 ## v2.3.3 — swept debris contact
 Read references/impact-bursts.md for spherecast contact reconstruction, bounded bounce integration and initial-overlap limitations. Use examples/DebrisContact.luau as an isolated cosmetic math/query helper; the existing ImpactBurst remains collision-free until integration tests pass.
+
+## v2.3.4 — bounded cosmetic simulation
+Use the optional collision mode in examples/ImpactBurst.luau only with a caller-provided environment-only RaycastParams. Shared scheduler query tokens reset per Heartbeat; fixed substeps are capped, and exhausted fragments freeze and fade. Read references/impact-bursts.md for spawn clearance and acceptance criteria. Legacy calls remain ballistic. Studio validation pending.

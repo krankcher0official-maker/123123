@@ -5,6 +5,7 @@ local TweenService = game:GetService("TweenService")
 local Budget = require(script.Parent.VFXBudget)
 local Scheduler = require(script.Parent.VFXScheduler)
 local Pool = require(script.Parent.VFXObjectPool)
+local Contact = require(script.Parent.DebrisContact)
 local Impact = {}
 local debrisPool = Pool.new(96, function() return Instance.new("Part") end, function(item)
     local p = item :: Part
@@ -12,7 +13,7 @@ local debrisPool = Pool.new(96, function() return Instance.new("Part") end, func
 end)
 local active = 0
 export type Options = {position: Vector3, normal: Vector3, ring: MeshPart,
-    color: Color3, scale: number?, low: boolean?, seed: number?, sparkTexture: string?}
+    color: Color3, scale: number?, low: boolean?, seed: number?, sparkTexture: string?, collisionParams: RaycastParams?}
 function Impact.Play(o: Options): (() -> ())?
     assert(RunService:IsClient(), "Client VFX only")
     local camera = workspace.CurrentCamera
@@ -44,7 +45,7 @@ function Impact.Play(o: Options): (() -> ())?
         p.Anchored = true; p.CanCollide = false; p.CanTouch = false; p.CanQuery = false
         p.CastShadow = false; p.Parent = folder
     end
-    local debris: { {p: Part, v: Vector3, size: Vector3, spin: Vector3} } = {}
+    local debris: { {p: Part, v: Vector3, size: Vector3, spin: Vector3, pos: Vector3, bounces: number, frozen: boolean} } = {}
     local ok, err = pcall(function()
     for i=1,(if o.low then 1 else 2) do
         local ring = o.ring:Clone()
@@ -68,9 +69,10 @@ function Impact.Play(o: Options): (() -> ())?
         local p = lease.object :: Part
         p.Transparency = 0
         local size = Vector3.new(0.5,0.35,0.65)*s*rng:NextNumber(0.5,1.3)
-        p.Size=size; p.Position=frame.Position; p.Color=Color3.fromRGB(100,96,92); p.Material=Enum.Material.Slate
+        local spawn = if o.collisionParams then o.position + n*(size.Magnitude*0.5+0.08) else frame.Position
+        p.Size=size; p.Position=spawn; p.Color=Color3.fromRGB(100,96,92); p.Material=Enum.Material.Slate
         part(p)
-        table.insert(debris,{p=p,v=(direction*rng:NextNumber(9,17)+n*rng:NextNumber(10,18))*math.sqrt(s),size=size,spin=Vector3.new(rng:NextNumber(-5,5),rng:NextNumber(-5,5),rng:NextNumber(-5,5))})
+        table.insert(debris,{p=p,v=(direction*rng:NextNumber(9,17)+n*rng:NextNumber(10,18))*math.sqrt(s),size=size,pos=spawn,bounces=0,frozen=false,spin=Vector3.new(rng:NextNumber(-5,5),rng:NextNumber(-5,5),rng:NextNumber(-5,5))})
     end
     if o.sparkTexture and o.sparkTexture ~= "" then
         local anchor=Instance.new("Part"); anchor.Size=Vector3.one*0.1; anchor.Transparency=1; anchor.CFrame=frame; part(anchor)
@@ -84,12 +86,32 @@ function Impact.Play(o: Options): (() -> ())?
     end)
     if not ok then stop(); warn("Impact setup failed", err); return nil end
     local cancel: (() -> ())? = nil
+    local accumulator = 0
+    local fixed = 1/(if o.low then 15 else 30)
     cancel = Scheduler.Add({duration=0.85, hz=if o.low then 15 else 30,
-        update=function(elapsed)
+        update=function(elapsed, dt)
         if not folder:IsDescendantOf(workspace) then if cancel then cancel() end; return end
+        local params = o.collisionParams
+        accumulator = math.min(accumulator + dt, fixed*2)
+        local steps = math.floor(accumulator/fixed + 1e-6)
+        accumulator = math.max(0, accumulator - steps*fixed)
         for _,d in debris do
             local t=elapsed
-            d.p.CFrame=CFrame.new(frame.Position+d.v*t-Vector3.yAxis*35*t*t)*CFrame.Angles(d.spin.X*t,d.spin.Y*t,d.spin.Z*t)
+            if params then
+                for _=1,steps do
+                    if d.frozen then break end
+                    if not Scheduler.TryQuery() then d.frozen=true; break end
+                    d.v -= Vector3.yAxis*70*fixed
+                    local pos, vel, hit = Contact.Step(workspace,d.pos,d.v,fixed,d.size.Magnitude*0.5,params,0.35,0.3)
+                    d.pos=pos; d.v=vel
+                    if hit then
+                        d.bounces += 1
+                        if d.bounces >= (if o.low then 1 else 3) or vel.Magnitude < 2 then d.frozen=true end
+                    end
+                end
+            end
+            local pos = if params then d.pos else frame.Position+d.v*t-Vector3.yAxis*35*t*t
+            d.p.CFrame=CFrame.new(pos)*CFrame.Angles(d.spin.X*t,d.spin.Y*t,d.spin.Z*t)
             d.p.Transparency=math.clamp((t-0.35)/0.45,0,1)
         end
         end, cleanup=function() stop() end})
