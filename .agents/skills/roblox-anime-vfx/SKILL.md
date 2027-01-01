@@ -86,3 +86,6 @@ Read references/impact-bursts.md for spherecast contact reconstruction, bounded 
 
 ## v2.3.4 — bounded cosmetic simulation
 Use the optional collision mode in examples/ImpactBurst.luau only with a caller-provided environment-only RaycastParams. Shared scheduler query tokens reset per Heartbeat; fixed substeps are capped, and exhausted fragments freeze and fade. Read references/impact-bursts.md for spawn clearance and acceptance criteria. Legacy calls remain ballistic. Studio validation pending.
+
+## v2.3.5 — authoritative attack phase windows
+Read references/pro-animation-choreography.md for half-open phase windows, cancel gating and frame-hitch policy. Use examples/AttackPhase.luau as a pure timing helper with server-owned elapsed time; local markers remain cosmetic. No runtime validation yet.

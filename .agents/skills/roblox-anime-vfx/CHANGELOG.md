@@ -74,3 +74,6 @@ Added bounded lease pool, standalone beam rig and lifecycle spec. No Studio runt
 
 ## v2.3.4-unified — 2026-12-30
 - Integrated opt-in swept debris contacts with fixed substeps, shared per-Heartbeat query allowance and bounded bounce count. Legacy calls unchanged. Added scheduler query admission; documented initial overlap and low-FPS degradation. RunService documentation reviewed; static review only, no Luau compilation or Studio execution.
+
+## v2.3.5-unified — 2026-12-31
+- Added pure attack phase/window helper and boundary test checklist; clarified missed windows, cancel gating and cosmetic hitstop. Reviewed official Animation Events documentation. Static review only; no Studio or Luau execution.
